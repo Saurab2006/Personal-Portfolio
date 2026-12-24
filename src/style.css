@@ -342,3 +342,46 @@ h1,h2,h3,p { margin-top: 0; }
 @media(prefers-reduced-motion: reduce) {
   .cinematic-art img { animation: none; }
 }
+
+/* Scroll-controlled camera */
+.hero-track { position: relative; margin-top: -76px; }
+.hero-track.orbit-enabled { height: 260svh; }
+.hero-track .orbit-stage { margin: 0; min-height: 0; height: 100svh; padding: 110px max(4.5vw,24px) 125px; }
+.orbit-enabled .orbit-stage { position: sticky; top: 0; }
+.orbit-stage { background: radial-gradient(ellipse at 58% 36%,#172d4a 0%,#0a1423 52%,#070e19 100%); }
+.orbit-canvas { position: absolute; inset: 0; z-index: -1; }
+.orbit-art { opacity: calc(1 - var(--scene-opacity,0)); }
+.orbit-art img { animation: none; transform: scale(1.015); }
+.orbit-shade { z-index: 0; background: linear-gradient(90deg,rgba(4,10,19,.84),rgba(4,10,19,.48) 24%,transparent 46%),linear-gradient(0deg,#07101cbf,transparent 22%); }
+.orbit-opening, .orbit-introduction { position: absolute; left: max(4.5vw,24px); z-index: 2; }
+.orbit-opening { opacity: var(--opening-opacity,1); }
+.orbit-introduction { opacity: var(--intro-opacity,0); visibility: hidden; pointer-events: none; }
+.orbit-enabled[data-phase="intro"] .orbit-introduction { visibility: visible; pointer-events: auto; }
+.orbit-enabled[data-phase="intro"] .orbit-opening,
+.orbit-enabled[data-phase="intro"] .orbit-aside { visibility: hidden; pointer-events: none; }
+.orbit-enabled[data-phase="transition"] .orbit-opening,
+.orbit-enabled[data-phase="transition"] .orbit-aside { visibility: hidden; pointer-events: none; }
+.orbit-aside { opacity: var(--opening-opacity,1); }
+.orbit-stage .cinematic-bottom { z-index: 3; }
+.orbit-indicator { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #24436555; z-index: 3; }
+.orbit-indicator span { display: block; height: 100%; background: #5ca4ff; width: calc(var(--orbit-progress,0) * 100%); }
+.orbit-static .orbit-opening { opacity: 1; }
+.orbit-static .orbit-indicator { display: none; }
+@media(max-width:760px) {
+  .hero-track { margin-top: -64px; }
+  .hero-track .orbit-stage { padding: 0 20px 92px; }
+  .orbit-opening, .orbit-introduction { left: 20px; width: calc(100% - 40px); bottom: 92px; }
+  .orbit-stage .orbit-art { height: 62%; }
+  .orbit-shade { background: linear-gradient(0deg,#07101c 0%,#07101c 23%,#07101ce8 35%,transparent 63%),linear-gradient(180deg,#050c1766,transparent 22%); }
+  .orbit-introduction { max-width: 470px; }
+}
+
+.orbit-hint { display: inline-flex; align-items: center; gap: 6px; color: #a8c8f0; }
+@media(max-width:520px) { .orbit-hint { display: none; } }
+
+.orbit-static .orbit-hint { display: none; }
+
+.orbit-art img { transform: translateX(calc(var(--orbit-progress,0) * -3%)) scale(calc(1.015 + var(--orbit-progress,0) * .13)); }
+
+/* The portrait relief replaces the static artwork once its texture is ready. */
+.orbit-ready .orbit-art { opacity: 0; }
