@@ -385,3 +385,149 @@ h1,h2,h3,p { margin-top: 0; }
 
 /* The portrait relief replaces the static artwork once its texture is ready. */
 .orbit-ready .orbit-art { opacity: 0; }
+/* Cinematic portrait sequence */
+.film-track { height: 245svh; background: #070e19; }
+.film-stage { position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: hidden; isolation: isolate; background: #070e19; }
+.film-front, .film-workspace, .film-vignette { position: absolute; inset: 0; pointer-events: none; }
+.film-front { overflow: hidden; opacity: calc(1 - var(--rear,0)); }
+.film-front img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(calc(1.13 - .13 * var(--pull,0))); transform-origin: 50% 30%; }
+.film-front::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 13%; background: linear-gradient(175deg,#544337,#34271f 52%,#211b19); border-top: 1px solid #735d4d; opacity: var(--pull,0); }
+.film-stage::after { content: ''; position: absolute; z-index: 2; pointer-events: none; width: min(39vw,650px); height: 32%; left: 50%; bottom: -5%; border-radius: 13px 13px 4px 4px; border: 2px solid #58667b; background: radial-gradient(ellipse at 50% 12%,#394358,#20283a 58%,#151c2a); box-shadow: 0 -2px 14px #0005, 0 14px 32px #0009, inset 0 1px 2px #a2b5d555; opacity: calc(var(--pull,0) * (1 - var(--rear,0))); transform: translate(-50%,calc((1 - var(--pull,0)) * 100%)) perspective(800px) rotateX(-5deg); }
+.film-vignette { z-index: 3; background: linear-gradient(90deg,#050c17ba 0%,#050c1740 25%,transparent 41%,transparent 70%,#050c1770 100%),linear-gradient(180deg,#050c174d,transparent 20%,transparent 75%,#050c1780); }
+.film-role, .film-aside, .film-hello, .film-bottom { position: absolute; z-index: 4; }
+.film-role, .film-hello { left: max(5vw,24px); width: min(29vw,410px); top: 38%; transform: translateY(-30%); }
+.film-role { opacity: var(--role,1); }
+.film-kicker { display: flex; align-items: center; gap: 9px; font-size: 10px; font-weight: 650; letter-spacing: .2em; color: #a9c8ef; margin: 0 0 18px; }
+.film-kicker span { width: 19px; height: 1px; background: #60aaff; }
+.film-title { margin: 0; color: #f3f6ff; font-size: clamp(40px,5.25vw,86px); line-height: .99; font-weight: 700; letter-spacing: -.075em; }
+.film-title span, .film-name, .film-hello-title span { color: #60aaff; }
+.film-rule { display: block; width: 49px; height: 3px; border-radius: 3px; background: #60aaff; margin: 23px 0; }
+.film-aside { right: max(5vw,24px); width: min(19vw,265px); top: 37%; opacity: var(--role,1); }
+.film-aside-title { font-size: clamp(19px,2vw,31px); line-height: 1.2; font-weight: 600; letter-spacing: -.045em; color: #eff5ff; margin: 0 0 14px; }
+.film-aside > p:last-child, .film-summary { color: #bac9dd; font-size: clamp(14px,1.12vw,18px); line-height: 1.65; }
+.film-hello { opacity: var(--hello,0); visibility: hidden; pointer-events: none; top: 40%; }
+.film-track[data-copy="hello"] .film-hello { visibility: visible; pointer-events: auto; }
+.film-hello-title { color: #f4f7ff; font-size: clamp(46px,6vw,96px); letter-spacing: -.075em; line-height: 1; margin: 0 0 12px; font-weight: 600; }
+.film-name { font-weight: 650; font-size: clamp(18px,1.65vw,27px); margin: 0; }
+.film-summary { margin: 15px 0 20px; }
+.film-bottom { bottom: 25px; left: max(5vw,24px); right: max(5vw,24px); display: flex; justify-content: space-between; align-items: center; }
+.film-socials { display: flex; gap: 8px; }
+.film-socials a, .film-scroll { display: inline-flex; align-items: center; justify-content: center; color: #d3e3f8; border: 1px solid #829fc34d; background: #0a1525ab; border-radius: 30px; }
+.film-socials a { width: 39px; height: 39px; }
+.film-socials a:hover { background: #244467; color: white; }
+.film-scroll { gap: 7px; padding: 9px 13px; font-size: 12px; }
+.film-progress { position: absolute; z-index: 5; bottom: 0; width: 100%; height: 2px; background: #34465a55; }
+.film-progress span { display: block; width: calc(var(--progress,0) * 100%); height: 100%; background: #60aaff; }
+.film-workspace { overflow: hidden; opacity: var(--rear,0); background: radial-gradient(ellipse at 76% 34%,#182c47,#0a1422 53%,#060c16 100%); }
+.film-desk { position: absolute; inset: 72% -10% -15%; transform: rotate(-3deg); background: repeating-linear-gradient(2deg,#ffffff05 0px,#ffffff05 1px,transparent 2px,transparent 8px),linear-gradient(#594638,#382a22 60%,#211b19); border-top: 1px solid #6a5748; }
+.film-screen { position: absolute; left: 51%; top: 32%; width: 39%; height: 40%; border: 8px solid #242e3c; border-radius: 14px; background: #111b2b; box-shadow: 0 0 0 1px #637183, 0 22px 38px #0009, inset 0 0 0 1px #3b4a60; transform: perspective(1100px) rotateY(-12deg) rotateZ(3deg) translateY(calc((1 - var(--rear,0)) * 25px)); overflow: hidden; }
+.screen-toolbar, .screen-status, .screen-tab { display: flex; align-items: center; background: #1c293b; color: #9eb3d0; font: 10px ui-monospace,monospace; }
+.screen-toolbar { height: 8%; min-height: 20px; gap: 5px; padding: 0 10px; }
+.screen-toolbar i { width: 6px; height: 6px; border-radius: 50%; background: #7894b4; }
+.screen-toolbar span { margin-left: 8px; }
+.screen-body { display: flex; height: 85%; overflow: hidden; }
+.screen-sidebar { width: 28%; flex-shrink: 0; background: #162235; display: flex; flex-direction: column; gap: 8px; padding: 10px 6px; color: #92a8c7; font: clamp(6px,.64vw,11px) ui-monospace,monospace; }
+.screen-sidebar b { font-size: .85em; letter-spacing: .1em; margin-bottom: 4px; }
+.screen-code { flex: 1; min-width: 0; padding-bottom: 4px; overflow: hidden; }
+.screen-tab { height: 9%; padding-left: 8px; margin-bottom: 4px; }
+.code-line { display: flex; gap: 8px; padding: 0 5px; color: #96c7ff; font: clamp(6px,.7vw,12px)/1.55 ui-monospace,monospace; white-space: pre; }
+.code-line small { color: #586f8c; width: 15px; text-align: right; font: inherit; }
+.code-line:nth-child(3n) span { color: #c4a6f4; }
+.code-line:nth-child(4n) span { color: #8ed3c3; }
+.screen-status { height: 7%; justify-content: space-between; background: #264b77; padding: 0 6px; font-size: clamp(5px,.55vw,9px); }
+.film-keyboard { position: absolute; left: 51%; top: 71%; width: 39%; height: 7%; border-radius: 3px 3px 15px 10px; background: linear-gradient(#4c596b,#293342 60%,#151c28); transform: perspective(900px) rotateX(40deg) rotateZ(3deg); box-shadow: 0 15px 25px #0008; }
+.film-shoulder { position: absolute; inset: 0; background: url('/assets/saurabh-hero.webp') 42% 100% / 235% auto no-repeat; clip-path: polygon(0 28%,8% 32%,15% 44%,25% 63%,39% 79%,47% 100%,0 100%); filter: brightness(.48) blur(2px); opacity: .97; }
+.film-reduced { height: 100svh; }
+.film-reduced .film-stage { position: relative; }
+@media(max-width:760px) {
+  .film-track { height: 210svh; }
+  .film-stage { min-height: 420px; }
+  .film-front img { object-position: 50% center; }
+  .film-vignette { background: linear-gradient(0deg,#050c17 0%,#050c17e6 17%,#050c1740 45%,transparent 70%,#050c174d 100%); }
+  .film-role, .film-hello { top: auto; bottom: 95px; left: 22px; width: calc(100% - 44px); transform: none; }
+  .film-title { font-size: clamp(38px,10vw,65px); }
+  .film-kicker { margin-bottom: 10px; }
+  .film-rule { margin: 12px 0 0; }
+  .film-aside { display: none; }
+  .film-bottom { left: 22px; right: 22px; bottom: 20px; }
+  .film-summary { max-width: 390px; font-size: 14px; margin: 8px 0 12px; }
+  .film-hello-title { font-size: 45px; margin-bottom: 5px; }
+  .film-stage::after { width: 70%; height: 19%; bottom: 23%; }
+  .film-screen { left: 30%; top: 25%; width: 65%; height: 25%; border-width: 4px; border-radius: 7px; }
+  .film-keyboard { left: 30%; top: 49%; width: 65%; height: 4%; }
+  .film-desk { top: 52%; }
+  .film-shoulder { opacity: .55; }
+  .film-reduced { height: 100svh; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .film-track { height: 100svh; }
+  .film-stage { position: relative; }
+}
+.film-track { margin-top: -76px; }
+@media(max-width:760px) { .film-track { margin-top: -64px; } }
+/* Keep the portrait and desk in a single visual space as the view pulls back. */
+.film-front { background: linear-gradient(135deg,transparent 58%,#102449 58.2%,#0a1831 64%,transparent 64.2%),radial-gradient(ellipse at 60% 42%,#10213b,#060d19 73%); }
+.film-front img { transform: scale(calc(1.035 - .19 * var(--pull,0))); mask-image: linear-gradient(to right,transparent,#000 12%,#000 88%,transparent); }
+@media(max-width:760px) {
+  .film-front img { transform: scale(calc(1.035 - .07 * var(--pull,0))); mask-image: none; }
+}
+/* The eyelid layer shares the portrait's crop and transform. */
+.film-front .blink-overlay { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; transform: scale(calc(1.035 - .19 * var(--pull,0))); mask-image: linear-gradient(to right,transparent,#000 12%,#000 88%,transparent); }
+@media(max-width:760px) {
+  .film-front .blink-overlay { transform: scale(calc(1.035 - .07 * var(--pull,0))); mask-image: none; }
+}
+@media(prefers-reduced-motion:reduce) { .blink-overlay { display: none !important; } }
+/* One transform for the artwork and both eye layers keeps them registered at every zoom. */
+.film-portrait-plane {
+  position: absolute;
+  inset: 0;
+  transform: scale(calc(1.035 - .19 * var(--pull,0)));
+  transform-origin: 50% 30%;
+  mask-image: linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+}
+.film-front .film-portrait-plane img,
+.film-front .film-portrait-plane .blink-overlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+  mask-image: none;
+}
+@media(max-width:760px) {
+  .film-portrait-plane {
+    transform: scale(calc(1.035 - .07 * var(--pull,0)));
+    mask-image: none;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .film-portrait-plane { transform: none; }
+}
+/* Size the shared plane to the source aspect ratio before scaling.
+   This also avoids independent object-fit cropping on canvas elements. */
+@supports(width: 1cqw) {
+  .film-front { container-type: size; }
+  .film-portrait-plane {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: max(100cqw, calc(100cqh * 1672 / 941));
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    transform: translate(-50%,-50%) scale(calc(1.035 - .19 * var(--pull,0)));
+    mask-image: none;
+  }
+  .film-front .film-portrait-plane img,
+  .film-front .film-portrait-plane .blink-overlay { object-fit: fill; }
+  @media(max-width:760px) {
+    .film-portrait-plane {
+      transform: translate(-50%,-50%) scale(calc(1.035 - .07 * var(--pull,0)));
+    }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .film-portrait-plane { transform: translate(-50%,-50%); }
+  }
+}
