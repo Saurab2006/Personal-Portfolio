@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { ArrowUp, ArrowUpRight, Github, Linkedin, GraduationCap, BriefcaseBusiness, MapPin } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Github, Linkedin, MapPin } from 'lucide-react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ProjectGallery from './components/ProjectGallery'
 import Contact from './components/Contact'
 import Highlights from './components/Highlights'
 import Skills from './components/Skills'
-import { profile, navigation, journey, projects } from './data'
+import JourneyStory from './components/JourneyStory'
+import { profile, navigation, projects } from './data'
 import './style.css'
 
 function currentProject() {
@@ -72,12 +73,7 @@ export default function App() {
       <section id="journey" className="section journey-section">
         <div className="wrap">
           <div className="section-heading reveal"><div><p className="eyebrow"><span className="line-mark"/> 02 / EXPERIENCE & EDUCATION</p><h2>My journey<span>.</span></h2></div><p>Academic study and practical development experience.</p></div>
-          <div className="timeline">{journey.map((item, index) => <article className="timeline-item reveal" key={item.title}>
-            <div className="timeline-icon">{index === 0 ? <BriefcaseBusiness size={19}/> : <GraduationCap size={20}/>}</div>
-            <div className="timeline-copy"><div className="timeline-meta"><span>{item.type}</span><span>{item.time}</span></div>
-              <h3>{item.title}</h3><p className="timeline-place">{item.place}</p><p>{item.description}</p>
-            </div>
-          </article>)}</div>
+          <JourneyStory/>
         </div>
       </section>
       <section id="skills" className="section skills-section">

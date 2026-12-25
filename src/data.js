@@ -28,7 +28,6 @@ export const skillGroups = [
 
 export const journey = [
   { type: 'Experience', title: 'Development Platform Intern', place: 'Biratnagar International College', time: '1 year', description: 'Developed backend APIs and database functionality for college software projects, connected APIs to React frontends using JSON, and debugged issues with Git and shared team workflows.' },
-  { type: 'Education', title: "Bachelor’s Degree in Computer Science", place: 'Biratnagar International College · UK-affiliated', time: 'Academic journey', description: 'Academic background in computer science alongside practical work in full-stack development and software projects.' },
 ]
 
 export const projects = [
@@ -57,7 +56,7 @@ export const projects = [
     slug: 'student-counselling', name: 'Student Counselling Management System', category: 'Web', kind: 'Education',
     description: 'A full-stack application to digitise the college counselling process.',
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB'], art: 'student',
-    image: '/assets/student-counselling.webp', imageAlt: 'Concept artwork for the student counselling workspace', imageCaption: 'Concept artwork illustrating the counselling workflow. It is not a screenshot of the application.',
+    image: '/assets/pat-office.webp', imageAlt: 'PAT Office student counselling system login screen', imageCaption: 'PAT Office login screen from the Student Counselling Management System.',
     problem: 'A college counselling process benefits from a central digital workflow.',
     objective: 'Digitise the counselling process for a college using a full-stack web application.',
     features: ['React frontend components', 'Backend APIs using Node.js and Express', 'MongoDB database functionality'],

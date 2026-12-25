@@ -35,3 +35,22 @@ test('missing configuration and provider failures are reported', async () => {
   await withHandler({ env: {} }, async post => assert.equal((await post(valid)).status, 503))
   await withHandler({ env, fetchImpl: async () => ({ ok: false }) }, async post => assert.equal((await post(valid)).status, 502))
 })
+
+
+test('Gmail delivery uses the configured mailbox and visitor reply address', async () => {
+  let sent
+  const env = { EMAIL_SERVICE: 'gmail', EMAIL_USER: 'owner@example.com', EMAIL_PASS: 'test-password' }
+  await withHandler({ env, sendGmail: async message => { sent = message } }, async post => {
+    assert.equal((await post(valid)).status, 202)
+    assert.equal(sent.from, env.EMAIL_USER)
+    assert.equal(sent.to, env.EMAIL_USER)
+    assert.equal(sent.replyTo, valid.email)
+  })
+})
+
+test('Gmail delivery failures are reported', async () => {
+  const env = { EMAIL_SERVICE: 'gmail', EMAIL_USER: 'owner@example.com', EMAIL_PASS: 'test-password' }
+  await withHandler({ env, sendGmail: async () => { throw new Error('Delivery failed') } }, async post => {
+    assert.equal((await post(valid)).status, 502)
+  })
+})
